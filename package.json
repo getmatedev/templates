@@ -8,6 +8,6 @@
   ],
   "scripts": {
     "test": "bun run test:templates",
-    "test:templates": "bun test"
+    "test:templates": "bun run scripts/validate-templates.ts"
   }
 }
