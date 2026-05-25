@@ -24,16 +24,17 @@
 - [x] F6. Add compatibility workflow triggered by Renovate dependency updates
   - Commits: ad43b22
 - [x] F7. Implement Playwright E2E for `default` template counter interaction
-  - Commits: ad43b22
+  - Commits: ad43b22, 15d57b3
 
 ## Documentation
-- [~] F8. Document artifact contract, manifest schema, and compatibility policy
-  - Commits: pending
+- [x] F8. Document artifact contract, manifest schema, and compatibility policy
+  - Commits: 2ff41ac
 
 ## Completion
-- [ ] F9. Run final validation and close checklist
+- [x] F9. Run final validation and close checklist
   - Commits: pending
-- [ ] F10. Prepare PR with governance rules
+  - Validation: `bun run test` and `bun run test:playwright` passed.
+- [~] F10. Prepare PR with governance rules
   - Commits: pending
 
 ## Progress Log
@@ -45,6 +46,9 @@
 - 2026-05-25 — F4 — e6b8b95 — Added artifact packaging script to emit per-template tarballs, `manifest.json`, and checksum files.
 - 2026-05-25 — F5 — 7cce2e9 — Added Renovate configuration to update `@getmate/mate` inside template package manifests.
 - 2026-05-25 — F6/F7 — ad43b22 — Added Renovate-triggered compatibility workflow and Playwright test that validates `default` counter increment behavior.
+- 2026-05-25 — F7 — 15d57b3 — Stabilized Playwright counter E2E by selecting an available port and running preview with `--strictPort`.
+- 2026-05-25 — F8 — 2ff41ac — Documented artifact naming, manifest schema, and compatibility policy in repository README.
+- 2026-05-25 — F9 — pending — Final validation passed for template contract and Playwright compatibility suite.
 
 ## Notes
 - Keep exactly one `[~]` item active while implementing.
