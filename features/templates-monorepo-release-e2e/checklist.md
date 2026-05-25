@@ -3,11 +3,11 @@
 ## Git Setup
 - [x] F0. Create feature branch `feature/templates-monorepo-release-e2e` before starting implementation
   - Commits: n/a (branch created, no commit required)
-- [~] F0.1 Commit this checklist as baseline with traceability footers (`Feature: templates-monorepo-release-e2e`, `Checklist: F0.1`)
-  - Commits: pending
+- [x] F0.1 Commit this checklist as baseline with traceability footers (`Feature: templates-monorepo-release-e2e`, `Checklist: F0.1`)
+  - Commits: bf16bca
 
 ## Scope
-- [ ] F1. Bootstrap Bun monorepo structure and add `templates/default` as canonical starter
+- [~] F1. Bootstrap Bun monorepo structure and add `templates/default` as canonical starter
   - Commits: pending
 - [ ] F2. Define template metadata contract (`template.json`) and validation script
   - Commits: pending
@@ -38,6 +38,7 @@
 
 ## Progress Log
 - 2026-05-25 — F0 — n/a — Created branch `feature/templates-monorepo-release-e2e` from `main`.
+- 2026-05-25 — F0.1 — bf16bca — Baseline checklist committed with traceability footers.
 
 ## Notes
 - Keep exactly one `[~]` item active while implementing.

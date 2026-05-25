@@ -1,0 +1,13 @@
+{
+  "name": "@getmate/templates",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "workspaces": [
+    "templates/*"
+  ],
+  "scripts": {
+    "test": "bun run test:templates",
+    "test:templates": "bun test"
+  }
+}
