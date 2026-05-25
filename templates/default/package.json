@@ -12,8 +12,5 @@
     "preview": "mate preview",
     "mate": "mate"
   },
-  "dependencies": {},
-  "devDependencies": {
-    "@getmate/mate": "^0.7.0"
-  }
+  "dependencies": {}
 }

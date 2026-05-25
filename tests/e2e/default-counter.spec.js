@@ -67,11 +67,13 @@ test('default template counter increments', async ({ page }) => {
   const workspace = await mkdtemp(path.join(tmpdir(), 'mate-template-default-'));
   const projectDir = path.join(workspace, 'default-app');
   const templateDir = path.resolve(process.cwd(), 'templates/default');
+  const mateVersion = process.env.MATE_VERSION ?? '^0.7.0';
   const port = await getAvailablePort();
   const previewUrl = `http://localhost:${port}`;
 
   await cp(templateDir, projectDir, { recursive: true });
   await run('bun', ['install'], projectDir);
+  await run('bun', ['add', '-d', `@getmate/mate@${mateVersion}`], projectDir);
   await run('bun', ['run', 'build'], projectDir);
 
   const preview = spawn('bun', ['run', 'preview', '--port', String(port), '--strictPort'], {
