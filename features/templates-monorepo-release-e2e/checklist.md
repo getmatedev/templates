@@ -1,0 +1,44 @@
+# Templates Monorepo Release E2E Checklist
+
+## Git Setup
+- [x] F0. Create feature branch `feature/templates-monorepo-release-e2e` before starting implementation
+  - Commits: n/a (branch created, no commit required)
+- [~] F0.1 Commit this checklist as baseline with traceability footers (`Feature: templates-monorepo-release-e2e`, `Checklist: F0.1`)
+  - Commits: pending
+
+## Scope
+- [ ] F1. Bootstrap Bun monorepo structure and add `templates/default` as canonical starter
+  - Commits: pending
+- [ ] F2. Define template metadata contract (`template.json`) and validation script
+  - Commits: pending
+
+## Release Pipeline
+- [ ] F3. Add semantic-release configuration to publish per-template versioned assets
+  - Commits: pending
+- [ ] F4. Generate `manifest.json` and `sha256` checksums for release artifacts
+  - Commits: pending
+
+## Renovate + Compatibility
+- [ ] F5. Configure Renovate to bump `@getmate/mate` and open PRs
+  - Commits: pending
+- [ ] F6. Add compatibility workflow triggered by Renovate dependency updates
+  - Commits: pending
+- [ ] F7. Implement Playwright E2E for `default` template counter interaction
+  - Commits: pending
+
+## Documentation
+- [ ] F8. Document artifact contract, manifest schema, and compatibility policy
+  - Commits: pending
+
+## Completion
+- [ ] F9. Run final validation and close checklist
+  - Commits: pending
+- [ ] F10. Prepare PR with governance rules
+  - Commits: pending
+
+## Progress Log
+- 2026-05-25 — F0 — n/a — Created branch `feature/templates-monorepo-release-e2e` from `main`.
+
+## Notes
+- Keep exactly one `[~]` item active while implementing.
+- For each `[x]` item, add a `Commits:` line under the item.
