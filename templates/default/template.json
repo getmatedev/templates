@@ -8,7 +8,6 @@
     "mate.config.mjs",
     "package.json",
     "src/app.mate",
-    "src/counter.mate",
-    "src/main.ts"
+    "src/counter.mate"
   ]
 }
