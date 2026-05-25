@@ -32,7 +32,7 @@
 
 ## Completion
 - [x] F9. Run final validation and close checklist
-  - Commits: pending
+  - Commits: 2cb673c
   - Validation: `bun run test` and `bun run test:playwright` passed.
 - [~] F10. Prepare PR with governance rules
   - Commits: pending
@@ -48,7 +48,7 @@
 - 2026-05-25 — F6/F7 — ad43b22 — Added Renovate-triggered compatibility workflow and Playwright test that validates `default` counter increment behavior.
 - 2026-05-25 — F7 — 15d57b3 — Stabilized Playwright counter E2E by selecting an available port and running preview with `--strictPort`.
 - 2026-05-25 — F8 — 2ff41ac — Documented artifact naming, manifest schema, and compatibility policy in repository README.
-- 2026-05-25 — F9 — pending — Final validation passed for template contract and Playwright compatibility suite.
+- 2026-05-25 — F9 — 2cb673c — Final validation passed for template contract and Playwright compatibility suite.
 
 ## Notes
 - Keep exactly one `[~]` item active while implementing.
