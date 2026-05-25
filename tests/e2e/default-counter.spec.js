@@ -1,0 +1,67 @@
+import { test, expect } from '@playwright/test';
+import { cp, mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { spawn } from 'node:child_process';
+
+function run(command, args, cwd) {
+  return new Promise((resolve, reject) => {
+    const child = spawn(command, args, { cwd, stdio: 'inherit' });
+    child.on('exit', (code) => {
+      if (code === 0) {
+        resolve();
+        return;
+      }
+
+      reject(new Error(`Command failed: ${command} ${args.join(' ')} (exit ${code ?? 'unknown'})`));
+    });
+    child.on('error', reject);
+  });
+}
+
+async function waitForServer(url, timeoutMs = 15000) {
+  const start = Date.now();
+
+  while (Date.now() - start < timeoutMs) {
+    try {
+      const response = await fetch(url);
+      if (response.ok) {
+        return;
+      }
+    } catch {
+      // Retry until timeout.
+    }
+
+    await new Promise((resolve) => setTimeout(resolve, 250));
+  }
+
+  throw new Error(`Timed out waiting for server: ${url}`);
+}
+
+test('default template counter increments', async ({ page }) => {
+  const workspace = await mkdtemp(path.join(tmpdir(), 'mate-template-default-'));
+  const projectDir = path.join(workspace, 'default-app');
+  const templateDir = path.resolve(process.cwd(), 'templates/default');
+  const port = 4317;
+  const previewUrl = `http://localhost:${port}`;
+
+  await cp(templateDir, projectDir, { recursive: true });
+  await run('bun', ['install'], projectDir);
+  await run('bun', ['run', 'build'], projectDir);
+
+  const preview = spawn('bun', ['run', 'preview', '--port', String(port)], {
+    cwd: projectDir,
+    stdio: 'inherit',
+  });
+
+  try {
+    await waitForServer(previewUrl);
+    await page.goto(previewUrl, { waitUntil: 'networkidle' });
+    await expect(page.getByText('Clicks: 0')).toBeVisible();
+    await page.getByRole('button', { name: 'Increment' }).click();
+    await expect(page.getByText('Clicks: 1')).toBeVisible();
+  } finally {
+    preview.kill('SIGTERM');
+    await rm(workspace, { recursive: true, force: true });
+  }
+});
