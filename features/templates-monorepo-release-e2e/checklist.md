@@ -36,6 +36,7 @@
   - Validation: `bun run test` and `bun run test:playwright` passed.
 - [~] F10. Prepare PR with governance rules
   - Commits: pending
+  - Blocker: Remote repository currently has no `main` branch, so GitHub cannot open a PR base.
 
 ## Progress Log
 - 2026-05-25 — F0 — n/a — Created branch `feature/templates-monorepo-release-e2e` from `main`.
@@ -49,6 +50,7 @@
 - 2026-05-25 — F7 — 15d57b3 — Stabilized Playwright counter E2E by selecting an available port and running preview with `--strictPort`.
 - 2026-05-25 — F8 — 2ff41ac — Documented artifact naming, manifest schema, and compatibility policy in repository README.
 - 2026-05-25 — F9 — 2cb673c — Final validation passed for template contract and Playwright compatibility suite.
+- 2026-05-25 — F10 — pending — Attempted `gh pr create` but remote has no `main` branch yet (`Head sha can't be blank`, `Base ref must be a branch`).
 
 ## Notes
 - Keep exactly one `[~]` item active while implementing.
