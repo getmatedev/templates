@@ -13,13 +13,13 @@
   - Commits: 5a51d1f
 
 ## Release Pipeline
-- [~] F3. Add semantic-release configuration to publish per-template versioned assets
-  - Commits: pending
-- [ ] F4. Generate `manifest.json` and `sha256` checksums for release artifacts
-  - Commits: pending
+- [x] F3. Add semantic-release configuration to publish per-template versioned assets
+  - Commits: c55e112
+- [x] F4. Generate `manifest.json` and `sha256` checksums for release artifacts
+  - Commits: e6b8b95
 
 ## Renovate + Compatibility
-- [ ] F5. Configure Renovate to bump `@getmate/mate` and open PRs
+- [~] F5. Configure Renovate to bump `@getmate/mate` and open PRs
   - Commits: pending
 - [ ] F6. Add compatibility workflow triggered by Renovate dependency updates
   - Commits: pending
@@ -41,6 +41,8 @@
 - 2026-05-25 — F0.1 — bf16bca — Baseline checklist committed with traceability footers.
 - 2026-05-25 — F1 — 2f813d0 — Bootstrapped Bun monorepo root and copied current Mate starter into `templates/default`.
 - 2026-05-25 — F2 — 5a51d1f — Added `template.json` contract and validation script to enforce required metadata/files.
+- 2026-05-25 — F3 — c55e112 — Added semantic-release config and GitHub release workflow foundation.
+- 2026-05-25 — F4 — e6b8b95 — Added artifact packaging script to emit per-template tarballs, `manifest.json`, and checksum files.
 
 ## Notes
 - Keep exactly one `[~]` item active while implementing.
