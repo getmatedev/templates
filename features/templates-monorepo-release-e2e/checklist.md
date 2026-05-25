@@ -9,11 +9,11 @@
 ## Scope
 - [x] F1. Bootstrap Bun monorepo structure and add `templates/default` as canonical starter
   - Commits: 2f813d0
-- [~] F2. Define template metadata contract (`template.json`) and validation script
-  - Commits: pending
+- [x] F2. Define template metadata contract (`template.json`) and validation script
+  - Commits: 5a51d1f
 
 ## Release Pipeline
-- [ ] F3. Add semantic-release configuration to publish per-template versioned assets
+- [~] F3. Add semantic-release configuration to publish per-template versioned assets
   - Commits: pending
 - [ ] F4. Generate `manifest.json` and `sha256` checksums for release artifacts
   - Commits: pending
@@ -40,6 +40,7 @@
 - 2026-05-25 — F0 — n/a — Created branch `feature/templates-monorepo-release-e2e` from `main`.
 - 2026-05-25 — F0.1 — bf16bca — Baseline checklist committed with traceability footers.
 - 2026-05-25 — F1 — 2f813d0 — Bootstrapped Bun monorepo root and copied current Mate starter into `templates/default`.
+- 2026-05-25 — F2 — 5a51d1f — Added `template.json` contract and validation script to enforce required metadata/files.
 
 ## Notes
 - Keep exactly one `[~]` item active while implementing.
