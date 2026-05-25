@@ -24,7 +24,7 @@
 - [x] F6. Add compatibility workflow triggered by Renovate dependency updates
   - Commits: ad43b22
 - [x] F7. Implement Playwright E2E for `default` template counter interaction
-  - Commits: ad43b22, 15d57b3
+  - Commits: ad43b22, 15d57b3, 0cd1515
 
 ## Documentation
 - [x] F8. Document artifact contract, manifest schema, and compatibility policy
@@ -51,6 +51,7 @@
 - 2026-05-25 — F8 — 2ff41ac — Documented artifact naming, manifest schema, and compatibility policy in repository README.
 - 2026-05-25 — F9 — 2cb673c — Final validation passed for template contract and Playwright compatibility suite.
 - 2026-05-25 — F10 — pending — Attempted `gh pr create` but remote has no `main` branch yet (`Head sha can't be blank`, `Base ref must be a branch`).
+- 2026-05-25 — F7 — 0cd1515 — Removed `@getmate/mate` from template package and installed it externally during compatibility E2E.
 
 ## Notes
 - Keep exactly one `[~]` item active while implementing.
