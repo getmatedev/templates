@@ -19,15 +19,15 @@
   - Commits: e6b8b95
 
 ## Renovate + Compatibility
-- [~] F5. Configure Renovate to bump `@getmate/mate` and open PRs
-  - Commits: pending
-- [ ] F6. Add compatibility workflow triggered by Renovate dependency updates
-  - Commits: pending
-- [ ] F7. Implement Playwright E2E for `default` template counter interaction
-  - Commits: pending
+- [x] F5. Configure Renovate to bump `@getmate/mate` and open PRs
+  - Commits: 7cce2e9
+- [x] F6. Add compatibility workflow triggered by Renovate dependency updates
+  - Commits: ad43b22
+- [x] F7. Implement Playwright E2E for `default` template counter interaction
+  - Commits: ad43b22
 
 ## Documentation
-- [ ] F8. Document artifact contract, manifest schema, and compatibility policy
+- [~] F8. Document artifact contract, manifest schema, and compatibility policy
   - Commits: pending
 
 ## Completion
@@ -43,6 +43,8 @@
 - 2026-05-25 — F2 — 5a51d1f — Added `template.json` contract and validation script to enforce required metadata/files.
 - 2026-05-25 — F3 — c55e112 — Added semantic-release config and GitHub release workflow foundation.
 - 2026-05-25 — F4 — e6b8b95 — Added artifact packaging script to emit per-template tarballs, `manifest.json`, and checksum files.
+- 2026-05-25 — F5 — 7cce2e9 — Added Renovate configuration to update `@getmate/mate` inside template package manifests.
+- 2026-05-25 — F6/F7 — ad43b22 — Added Renovate-triggered compatibility workflow and Playwright test that validates `default` counter increment behavior.
 
 ## Notes
 - Keep exactly one `[~]` item active while implementing.
