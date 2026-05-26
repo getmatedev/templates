@@ -34,9 +34,9 @@
 - [x] F9. Run final validation and close checklist
   - Commits: 2cb673c
   - Validation: `bun run test` and `bun run test:playwright` passed.
-- [~] F10. Prepare PR with governance rules
-  - Commits: pending
-  - Blocker: Remote repository currently has no `main` branch, so GitHub cannot open a PR base.
+- [x] F10. Prepare PR with governance rules
+  - Commits: 91727fa
+  - PR: https://github.com/getmatedev/templates/pull/1
 
 ## Progress Log
 - 2026-05-25 — F0 — n/a — Created branch `feature/templates-monorepo-release-e2e` from `main`.
@@ -50,9 +50,10 @@
 - 2026-05-25 — F7 — 15d57b3 — Stabilized Playwright counter E2E by selecting an available port and running preview with `--strictPort`.
 - 2026-05-25 — F8 — 2ff41ac — Documented artifact naming, manifest schema, and compatibility policy in repository README.
 - 2026-05-25 — F9 — 2cb673c — Final validation passed for template contract and Playwright compatibility suite.
-- 2026-05-25 — F10 — pending — Attempted `gh pr create` but remote has no `main` branch yet (`Head sha can't be blank`, `Base ref must be a branch`).
+- 2026-05-25 — F10 — pending — Attempted `gh pr create` but remote had no `main` branch yet (`Head sha can't be blank`, `Base ref must be a branch`).
 - 2026-05-25 — F7 — 0cd1515 — Removed `@getmate/mate` from template package and installed it externally during compatibility E2E.
 - 2026-05-25 — F7 — a130da3 — Converted `default` template to Mate-only entry by removing `src/main.ts` and using `/src/app.mate` directly in `index.html`.
+- 2026-05-25 — F10 — 91727fa — Created remote `main` branch, opened PR #1, and removed governance blocker.
 
 ## Notes
 - Keep exactly one `[~]` item active while implementing.
