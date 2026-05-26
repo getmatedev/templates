@@ -35,7 +35,7 @@
   - Commits: 2cb673c
   - Validation: `bun run test` and `bun run test:playwright` passed.
 - [x] F10. Prepare PR with governance rules
-  - Commits: 91727fa
+  - Commits: 91727fa, be82214
   - PR: https://github.com/getmatedev/templates/pull/1
 
 ## Progress Log
@@ -53,7 +53,7 @@
 - 2026-05-25 — F10 — pending — Attempted `gh pr create` but remote had no `main` branch yet (`Head sha can't be blank`, `Base ref must be a branch`).
 - 2026-05-25 — F7 — 0cd1515 — Removed `@getmate/mate` from template package and installed it externally during compatibility E2E.
 - 2026-05-25 — F7 — a130da3 — Converted `default` template to Mate-only entry by removing `src/main.ts` and using `/src/app.mate` directly in `index.html`.
-- 2026-05-25 — F10 — 91727fa — Created remote `main` branch, opened PR #1, and removed governance blocker.
+- 2026-05-25 — F10 — 91727fa, be82214 — Created remote `main` branch, opened PR #1, and closed checklist traceability.
 
 ## Notes
 - Keep exactly one `[~]` item active while implementing.
