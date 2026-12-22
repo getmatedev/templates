@@ -2,9 +2,17 @@
 
 Template source repository for Mate project starters.
 
+Repository and starter source are licensed under [MIT](LICENSE). The distributed
+starter carries its own `LICENSE` so generated applications retain the source
+license notice.
+
 ## Workspace Layout
 
 - `templates/default`: canonical default Mate starter template.
+
+The Mate CLI initially ships a versioned copy of this source. Changes belong here
+first and are synchronized into the CLI with provenance and drift checks. Track
+public-alpha readiness in [the coordinator](https://github.com/getmatedev/mate/issues/102).
 
 ## Artifact Contract
 
@@ -45,3 +53,6 @@ bun install
 bun run test
 bun run test:compat
 ```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the compatibility workflow and report
+starter problems using [the bug template](https://github.com/getmatedev/templates/issues/new/choose).

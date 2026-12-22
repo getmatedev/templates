@@ -4,6 +4,8 @@
   "description": "Default Mate starter template with counter component",
   "mateVersionRange": ">=0.7.0 <1.0.0",
   "requiredFiles": [
+    "LICENSE",
+    "README.md",
     "index.html",
     "mate.config.mjs",
     "package.json",
