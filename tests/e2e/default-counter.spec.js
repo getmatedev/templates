@@ -67,28 +67,31 @@ test('default template counter increments', async ({ page }) => {
   const workspace = await mkdtemp(path.join(tmpdir(), 'mate-template-default-'));
   const projectDir = path.join(workspace, 'default-app');
   const templateDir = path.resolve(process.cwd(), 'templates/default');
-  const mateVersion = process.env.MATE_VERSION ?? '^0.7.0';
+  const mateVersion = process.env.MATE_VERSION ?? '0.8.0';
   const port = await getAvailablePort();
   const previewUrl = `http://localhost:${port}`;
 
-  await cp(templateDir, projectDir, { recursive: true });
-  await run('bun', ['install'], projectDir);
-  await run('bun', ['add', '-d', `@getmate/mate@${mateVersion}`], projectDir);
-  await run('bun', ['run', 'build'], projectDir);
-
-  const preview = spawn('bun', ['run', 'preview', '--port', String(port), '--strictPort'], {
-    cwd: projectDir,
-    stdio: 'inherit',
-  });
-
+  let preview;
   try {
+    await cp(templateDir, projectDir, {
+      recursive: true,
+      filter: (source) => !['node_modules', 'dist', '.DS_Store'].includes(path.basename(source)),
+    });
+    await run('bun', ['install'], projectDir);
+    await run('bun', ['add', '-d', '--exact', `@getmate/mate@${mateVersion}`], projectDir);
+    await run('bun', ['pm', 'trust', '@getmate/mate', '@getmate/compiler'], projectDir);
+    await run('bun', ['run', 'build'], projectDir);
+    preview = spawn('bun', ['run', 'preview', '--port', String(port), '--strictPort'], {
+      cwd: projectDir,
+      stdio: 'inherit',
+    });
     await waitForServer(previewUrl);
     await page.goto(previewUrl, { waitUntil: 'networkidle' });
     await expect(page.getByText('Clicks: 0')).toBeVisible();
     await page.getByRole('button', { name: 'Increment' }).click();
     await expect(page.getByText('Clicks: 1')).toBeVisible();
   } finally {
-    preview.kill('SIGTERM');
+    preview?.kill('SIGTERM');
     await rm(workspace, { recursive: true, force: true });
   }
 });

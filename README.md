@@ -43,8 +43,11 @@ Releases publish template artifacts under `.release-assets/publish` and attach t
 
 - `template.json` in each template directory is the source of truth for `version` and `mateVersionRange`.
 - Renovate updates `@getmate/mate` in `templates/**/package.json`.
-- Renovate PRs trigger compatibility E2E checks.
+- All PRs and pushes to `main` trigger compatibility E2E checks using an exact Mate version.
 - The `default` template must pass build and Playwright counter interaction (`Clicks: 0 -> Clicks: 1`) before merge.
+- Releases follow a successful compatibility run on `main`.
+- Archives are generated from committed starter files, excluding local dependency installations and build output. The release manifest records the exact source revision.
+- Commit starter changes before preparing release artifacts; uncommitted starter contents are rejected.
 
 ## Development
 
