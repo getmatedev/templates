@@ -1,0 +1,28 @@
+{
+  "name": "@getmate/templates",
+  "private": true,
+  "license": "MIT",
+  "version": "0.0.0",
+  "type": "module",
+  "workspaces": [
+    "templates/*"
+  ],
+  "scripts": {
+    "test": "bun run test:templates",
+    "test:templates": "bun run scripts/validate-templates.ts",
+    "test:compat": "bun run test:templates && bun run test:playwright",
+    "test:playwright": "bunx playwright test",
+    "release": "semantic-release",
+    "release:dry-run": "semantic-release --dry-run --no-ci"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "@semantic-release/changelog": "^6.0.3",
+    "@semantic-release/commit-analyzer": "^13.0.1",
+    "@semantic-release/exec": "^7.1.0",
+    "@semantic-release/git": "^10.0.1",
+    "@semantic-release/github": "^11.0.6",
+    "@semantic-release/release-notes-generator": "^14.1.0",
+    "semantic-release": "^24.2.5"
+  }
+}
