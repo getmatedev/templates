@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { cp, mkdtemp, rm } from 'node:fs/promises';
+import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
@@ -63,7 +63,7 @@ async function getAvailablePort() {
   });
 }
 
-test('default template counter increments', async ({ page }) => {
+test('default template counter increments with nested markup', async ({ page }) => {
   const workspace = await mkdtemp(path.join(tmpdir(), 'mate-template-default-'));
   const projectDir = path.join(workspace, 'default-app');
   const templateDir = path.resolve(process.cwd(), 'templates/default');
@@ -77,9 +77,23 @@ test('default template counter increments', async ({ page }) => {
       recursive: true,
       filter: (source) => !['node_modules', 'dist', '.DS_Store'].includes(path.basename(source)),
     });
-    await run('bun', ['install'], projectDir);
-    await run('bun', ['add', '-d', '--exact', `@getmate/mate@${mateVersion}`], projectDir);
+    if (process.env.MATE_CANDIDATE_MANIFEST) {
+      const candidates = JSON.parse(await readFile(process.env.MATE_CANDIDATE_MANIFEST, 'utf8'));
+      const packagePath = path.join(projectDir, 'package.json');
+      const metadata = JSON.parse(await readFile(packagePath, 'utf8'));
+      metadata.devDependencies = { ...metadata.devDependencies, ...candidates };
+      metadata.overrides = { ...metadata.overrides, ...candidates };
+      await writeFile(packagePath, `${JSON.stringify(metadata, null, 2)}\n`);
+      await run('bun', ['install'], projectDir);
+    } else {
+      await run('bun', ['install'], projectDir);
+      await run('bun', ['add', '-d', '--exact', `@getmate/mate@${mateVersion}`], projectDir);
+    }
     await run('bun', ['pm', 'trust', '@getmate/mate', '@getmate/compiler'], projectDir);
+    const counterPath = path.join(projectDir, 'src/counter.mate');
+    const counter = await readFile(counterPath, 'utf8');
+    expect(counter).toContain('<p>Clicks: {count}</p>');
+    await writeFile(counterPath, counter.replace('<p>Clicks: {count}</p>', '<p class="counter-value">Clicks: <strong>{count}</strong></p>'));
     await run('bun', ['run', 'build'], projectDir);
     preview = spawn('bun', ['run', 'preview', '--port', String(port), '--strictPort'], {
       cwd: projectDir,
@@ -88,8 +102,10 @@ test('default template counter increments', async ({ page }) => {
     await waitForServer(previewUrl);
     await page.goto(previewUrl, { waitUntil: 'networkidle' });
     await expect(page.getByText('Clicks: 0')).toBeVisible();
+    await expect(page.locator('.counter-value strong')).toHaveText('0');
     await page.getByRole('button', { name: 'Increment' }).click();
     await expect(page.getByText('Clicks: 1')).toBeVisible();
+    await expect(page.locator('.counter-value strong')).toHaveText('1');
   } finally {
     preview?.kill('SIGTERM');
     await rm(workspace, { recursive: true, force: true });

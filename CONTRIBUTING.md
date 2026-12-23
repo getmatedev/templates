@@ -17,6 +17,18 @@ bun run test:compat
 exercises the application with Playwright; see the compatibility workflow for the
 selected Mate package version. Record that version when reporting a failure.
 
+Before publication, locally packed candidates can be tested with:
+
+```bash
+MATE_CANDIDATE_MANIFEST=/absolute/path/packages.json bun run test:compat
+```
+
+The JSON file maps package names to tarball file specifiers, including all related
+Mate runtime packages. The test overrides transitive dependencies with the same
+tarballs so an older registry runtime cannot enter the candidate dependency graph.
+Record this as candidate verification rather than a test of unchanged npm artifacts.
+The compatibility test also exercises the nested-counter regression from mate#23.
+
 `templates/default/template.json` owns template identity, version, compatibility,
 and required files. Update the template version when releasing changed starter
 contents. Release archives include the license, documentation, and application
