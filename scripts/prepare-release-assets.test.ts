@@ -25,7 +25,7 @@ test('release archives contain committed starter files, exclude local installs, 
     writeFileSync(path.join(root, '.gitignore'), 'node_modules/\ndist/\n.release-assets/\n');
     writeFileSync(path.join(root, 'templates/default/LICENSE'), 'MIT fixture license');
     writeFileSync(path.join(root, 'templates/default/template.json'), JSON.stringify({
-      name: 'default', version: '0.1.0', mateVersionRange: '>=0.8.0 <1.0.0',
+      name: 'default', version: '0.1.0', mateVersionRange: '>=0.8.0 <1.0.0', testedMateVersion: '0.8.0',
     }));
     run('git', ['init']);
     run('git', ['add', '.']);
@@ -46,6 +46,7 @@ test('release archives contain committed starter files, exclude local installs, 
     assert.equal(files.includes('dist/'), false);
     assert.equal(entry.sha256, createHash('sha256').update(readFileSync(archive)).digest('hex'));
     assert.match(entry.revision, /^[a-f0-9]{40}$/);
+    assert.equal(entry.testedMateVersion, '0.8.0');
     assert.ok(readFileSync(`${archive}.sha256`, 'utf8').startsWith(`${entry.sha256}  ${entry.file}`));
 
     writeFileSync(path.join(root, 'templates/default/LICENSE'), 'uncommitted change');

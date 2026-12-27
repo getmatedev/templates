@@ -15,7 +15,9 @@ bun run test:compat
 
 `test` validates the template manifest and required files. `test:compat` also
 exercises the application with Playwright; see the compatibility workflow for the
-selected Mate package version. Record that version when reporting a failure.
+selected Mate package version. `template.json` selects `testedMateVersion` by
+default; `MATE_VERSION` can override it with another exact compatible version.
+Record that version when reporting a failure.
 
 Before publication, locally packed candidates can be tested with:
 

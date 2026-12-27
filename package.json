@@ -9,7 +9,7 @@
   ],
   "scripts": {
     "test": "bun run test:templates && bun run test:release",
-    "test:release": "bun test scripts/prepare-release-assets.test.ts",
+    "test:release": "bun test scripts/*.test.ts",
     "test:templates": "bun run scripts/validate-templates.ts",
     "test:compat": "bun run test:templates && bun run test:playwright",
     "test:playwright": "bunx playwright test",

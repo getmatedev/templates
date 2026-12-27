@@ -1,11 +1,13 @@
 import { access, readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
+import { assertMateCompatibility } from './mate-compatibility';
 
 type TemplateManifest = {
   name: string;
   version: string;
   description?: string;
   mateVersionRange: string;
+  testedMateVersion: string;
   requiredFiles: string[];
 };
 
@@ -25,6 +27,9 @@ async function readManifest(templateDir: string): Promise<TemplateManifest> {
   assertNonEmpty(manifest.name, 'name');
   assertNonEmpty(manifest.version, 'version');
   assertNonEmpty(manifest.mateVersionRange, 'mateVersionRange');
+  assertNonEmpty(manifest.testedMateVersion, 'testedMateVersion');
+  assertMateCompatibility(manifest.testedMateVersion, manifest.mateVersionRange);
+  if (process.env.MATE_VERSION) assertMateCompatibility(process.env.MATE_VERSION, manifest.mateVersionRange);
 
   if (!Array.isArray(manifest.requiredFiles) || manifest.requiredFiles.length === 0) {
     throw new Error('Invalid template manifest field: requiredFiles');
@@ -35,6 +40,7 @@ async function readManifest(templateDir: string): Promise<TemplateManifest> {
     version: manifest.version,
     description: manifest.description,
     mateVersionRange: manifest.mateVersionRange,
+    testedMateVersion: manifest.testedMateVersion,
     requiredFiles: manifest.requiredFiles,
   };
 }

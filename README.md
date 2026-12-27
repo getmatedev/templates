@@ -30,10 +30,12 @@ Releases publish template artifacts under `.release-assets/publish` and attach t
   "templates": [
     {
       "template": "default",
-      "version": "0.1.0",
-      "file": "template-default-v0.1.0.tar.gz",
+      "version": "0.1.1",
+      "file": "template-default-v0.1.1.tar.gz",
       "sha256": "<checksum>",
-      "mateVersionRange": ">=0.7.0 <1.0.0"
+      "mateVersionRange": ">=0.9.0-beta.2 <1.0.0",
+      "testedMateVersion": "0.9.0-beta.2",
+      "revision": "<source-commit>"
     }
   ]
 }
@@ -41,7 +43,8 @@ Releases publish template artifacts under `.release-assets/publish` and attach t
 
 ## Compatibility Policy
 
-- `template.json` in each template directory is the source of truth for `version` and `mateVersionRange`.
+- `template.json` owns the template `version`, `mateVersionRange`, and exact `testedMateVersion` used by default in compatibility tests.
+- Validation rejects a tested or requested Mate version outside the declared range, including prereleases not explicitly admitted by that range.
 - Renovate updates `@getmate/mate` in `templates/**/package.json`.
 - All PRs and pushes to `main` trigger compatibility E2E checks using an exact Mate version.
 - The `default` template must pass build and Playwright counter interaction (`Clicks: 0 -> Clicks: 1`) before merge.

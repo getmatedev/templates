@@ -2,11 +2,13 @@ import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
+import { assertMateCompatibility } from './mate-compatibility';
 
 type TemplateManifest = {
   name: string;
   version: string;
   mateVersionRange: string;
+  testedMateVersion: string;
 };
 
 type ManifestEntry = {
@@ -15,6 +17,7 @@ type ManifestEntry = {
   file: string;
   sha256: string;
   mateVersionRange: string;
+  testedMateVersion: string;
   revision: string;
 };
 
@@ -45,6 +48,7 @@ async function packageTemplate(templateDirName: string): Promise<ManifestEntry> 
   if (!/^[0-9]+\.[0-9]+\.[0-9]+(?:-[a-z0-9.-]+)?$/.test(templateManifest.version)) {
     throw new Error('Invalid template version');
   }
+  assertMateCompatibility(templateManifest.testedMateVersion, templateManifest.mateVersionRange);
   git(['ls-files', '--error-unmatch', `templates/${templateDirName}/template.json`, `templates/${templateDirName}/LICENSE`]);
 
   const artifactFile = `template-${templateManifest.name}-v${templateManifest.version}.tar.gz`;
@@ -61,6 +65,7 @@ async function packageTemplate(templateDirName: string): Promise<ManifestEntry> 
     file: artifactFile,
     sha256,
     mateVersionRange: templateManifest.mateVersionRange,
+    testedMateVersion: templateManifest.testedMateVersion,
     revision: git(['rev-parse', 'HEAD']),
   };
 }

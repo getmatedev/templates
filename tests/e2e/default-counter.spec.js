@@ -67,7 +67,8 @@ test('default template counter increments with nested markup', async ({ page }) 
   const workspace = await mkdtemp(path.join(tmpdir(), 'mate-template-default-'));
   const projectDir = path.join(workspace, 'default-app');
   const templateDir = path.resolve(process.cwd(), 'templates/default');
-  const mateVersion = process.env.MATE_VERSION ?? '0.8.0';
+  const templateManifest = JSON.parse(await readFile(path.join(templateDir, 'template.json'), 'utf8'));
+  const mateVersion = process.env.MATE_VERSION || templateManifest.testedMateVersion;
   const port = await getAvailablePort();
   const previewUrl = `http://localhost:${port}`;
 
