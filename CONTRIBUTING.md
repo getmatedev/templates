@@ -8,7 +8,7 @@ Keep the license notice in packaged starter source; dependencies retain their ow
 Use Bun 1.3.13 or newer and Node.js 22.
 
 ```bash
-bun install
+bun install --frozen-lockfile
 bun run test
 bun run test:compat
 ```
