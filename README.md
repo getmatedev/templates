@@ -14,6 +14,24 @@ The Mate CLI initially ships a versioned copy of this source. Changes belong her
 first and are synchronized into the CLI with provenance and drift checks. Track
 public-alpha readiness in [the coordinator](https://github.com/getmatedev/mate/issues/102).
 
+## Latest-channel compatibility
+
+The default starter's `>=0.9.0-beta.2 <1.0.0` range includes normal Mate `0.9.0`
+releases as well as the admitted beta line. To validate the canonical source with
+the exact latest-channel release, override the historical tested-version default:
+
+```bash
+bun install --frozen-lockfile
+MATE_VERSION=0.9.0 bun run test
+MATE_VERSION=0.9.0 bun run test:compat
+```
+
+The compatibility workflow also accepts `mate_version=0.9.0` on manual dispatch.
+Record the exact source revision and run results in
+[the stable-publication rollout](https://github.com/getmatedev/mate/issues/129).
+Published starter 0.1.1 archives retain their original manifest and provenance;
+additional compatibility evidence does not rewrite existing release assets.
+
 ## Artifact Contract
 
 Releases publish template artifacts under `.release-assets/publish` and attach them to GitHub Releases.
